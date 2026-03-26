@@ -1,0 +1,38 @@
+<form #f="ngForm" (ngSubmit)="onSearch()">
+
+  <label for="cerca">Buscar elements</label>
+
+  <input 
+    id="cerca"
+    type="text"
+    name="cerca"
+    [(ngModel)]="text"
+    required
+    minlength="3"
+    #cercaInput="ngModel"
+    aria-label="Camp de cerca"
+    [attr.aria-invalid]="cercaInput.invalid"
+  />
+
+  <button type="submit" [disabled]="f.invalid">
+    Buscar
+  </button>
+
+  <div 
+    *ngIf="cercaInput.invalid && cercaInput.touched" 
+    aria-live="assertive"
+  >
+
+    <small *ngIf="cercaInput.errors?.['required']">
+      ⚠️ El camp és obligatori
+    </small>
+
+    <br />
+
+    <small *ngIf="cercaInput.errors?.['minlength']">
+      ⚠️ Mínim 3 caràcters
+    </small>
+
+  </div>
+
+</form>
